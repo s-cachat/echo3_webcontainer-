@@ -90,6 +90,9 @@ Echo.Serial = {
         var id = cElement.getAttribute("i");
 
         var component = Echo.ComponentFactory.newInstance(type, id);
+	    if (component.getLocalStyleData === undefined){
+		    console.log("ERROR id=",id," type=",type," component=",component);
+	    }
         var styleData = component.getLocalStyleData();
 
         var element = cElement.firstChild;
@@ -763,9 +766,6 @@ Echo.Serial.Font = Core.extend(Echo.Serial.PropertyTranslator, {
             }
             if (element.getAttribute("lt")) {
                 font.lineThrough = true;
-            }
-            if (font.typeface){
-               console.log("FONT " + font.typeface[0], font);
             }
             return font;
         }
